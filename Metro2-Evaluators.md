@@ -1,5 +1,4 @@
-# Metro2 evaluators
-
+Contents:
 - [Existing Metro2 evaluators]()
 - [Creating evaluators]()
 - [Handling evaluator metadata](#handling-evaluator-metadata)
