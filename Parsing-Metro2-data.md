@@ -1,5 +1,3 @@
-# Parsing Metro2 data
-
 Parsing is the process by which the Metro 2 Evaluator Tool ingests Metro 2-formatted files and saves the data in the database. This page contains instructions for managing that process.
 
 Contents:
