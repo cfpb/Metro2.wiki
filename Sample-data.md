@@ -7,7 +7,7 @@ When a user runs `docker compose up`, the seed data script runs the parser to in
 
 ## How we generated sample data
 
-The data files in the `sample_data/` folder were generated using the methods in [`parse_m2/data_generator.py`](parse_m2/data_generator.py).
+The data files in the `sample_data/` folder were generated using the methods in [`parse_m2/data_generator.py`](https://github.com/cfpb/Metro2/blob/main/django/parse_m2/data_generator.py).
 These files do not completely fulfill the Metro2 data standard as described in the CRRG.
 Instead, the generated data contains only the fields that are used in the Metro2 Evaluator Tool's parser.
 Fields that are ignored by the parser contain a filler character (`.`).
