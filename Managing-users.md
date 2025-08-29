@@ -8,7 +8,7 @@ Contents:
 
 M2 can be run with or without user authentication. When the Django setting `SSO_ENABLED=False` is set, authentication is disabled, and the application will display event data for all events to any visitor to the site. This option is intended for use in development and test environments, where sensitive data has not been loaded into the system.
 
-When authentication is enabled, M2 is designed to be used with an enterprise SSO system. When `SSO_ENABLED=True` is set, this should be in combination with settings specific to your organization's SSO provider. Also, when authentication is enabled, requests to the M2 API need to include an auth header as described in our [API documentation]().
+When authentication is enabled, M2 is designed to be used with an enterprise SSO system. When `SSO_ENABLED=True` is set, this should be in combination with settings specific to your organization's SSO provider. Also, when authentication is enabled, requests to the M2 API need to include an auth header as described in our [API documentation](/API.md).
 
 ## Admin vs non-admin users
 
