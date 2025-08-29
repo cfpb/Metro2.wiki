@@ -30,6 +30,6 @@ There is an exception to this rule: When M2 is being run with authentication dis
 
 ## Deactivating inactive users
 
-In order to meet security requirements, M2 deactivates accounts that have not logged in within a given time period. Admin users ("privileged users") are deactivated after 45 days of inactivity. Non-admin users ("non-privileged users") are deactivated after 90 days of inactivity. The system deactivates the accounts by setting the `is_active` flag to `False` on the user model. In order to re-activate them, an administrator user can update the user account in the administrator interface and reset the `is_active` flag to `True`.
+In order to meet security requirements, M2 deactivates accounts that have not logged in within a given time period. Admin users ("privileged users") are deactivated after 45 days of inactivity. Non-admin users ("non-privileged users") are deactivated after 90 days of inactivity. The system deactivates the accounts by setting the `is_active` flag to `False` on the user model, which prevents the user from logging in. In order to re-activate them, an administrator user can update the user account in the administrator interface and reset the `is_active` flag to `True`.
 
 This automated process only happens when authentication is enabled. When authentication is disabled, user accounts remain active indefinitely.
