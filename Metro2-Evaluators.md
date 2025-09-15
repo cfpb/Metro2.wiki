@@ -36,9 +36,21 @@ We seed the database with initial metadata about each evaluator, then allow user
 When importing and exporting evaluator metadata, we use a CSV with the following columns:
 `id`,`category`,`description`,`long_description`,`fields_used`,`fields_display`,`rationale`,`potential_harm`,`alternate_explanation`,`crrg_reference`
 
-The `id` column is what we use to connect the evaluator metadata to the evaluator function, which is defined in code.
+- `id`: this column is what we use to connect the evaluator metadata to the evaluator function, which is defined in code.
 This means that the `id` column needs to exactly match the name of the function in the code.
 If the names don't match, any evaluator results won't be correctly associated with the evaluator metadata in the system.
+- `category`: A short phrase that can be used to group related evaluators. The results table on the event overview page displays and can be sorted by category.
+- `description`: A brief, high-level explanation of what the evaluator does. This description is used throughout the tool – on the event overview, evaluator, and account pages -- to provide basic context about the evaluator. 
+- `long_description`: A longer, pseudo-code description of the specific fields the evaluator looks at and the values it is looking for in those fields. This is displayed on the evaluator page to help users understand and assess the evaluator results.
+
+  Long descriptions can be complicated and benefit from formatting, but the tool does not currently provide a way to store formatted data for this field. It expects to import the field's content -- unformatted except for new line characters -- from a csv, and doesn't provide an interface to add and save formatting to it. As a workaround, [the front end applies some basic formatting](https://github.com/cfpb/Metro2/blob/main/front-end/src/pages/Evaluator/overview/components/LongDescription.tsx) using the following logic: one new line character indicates a new paragraph, two new line characters indicate a new section, and the first line of a section is formatted as a header if it doesn't contain pseudocode symbols (`=`, `≠`, `<`, `>`, etc).
+
+- `fields_used`: A list of fields used by the evaluator to perform its logic check. The results table on the evaluator page will display the fields in this list and the evaluator’s `fields_display` list, as well as some [constants defined in the django code](https://github.com/cfpb/Metro2/blob/eda76a843b78acfba90a7edb9458115a516297dd/django/evaluate_m2/models.py#L28-L51).
+- `fields_display`: A list of any additional evaluator-specific fields that should be displayed in the results table for this evaluator. 
+- `rationale`: An explanation of why the inconsistency found by this evaluator is a problem and what’s required for the account to be accurately furnished. Displayed in the `How to evaluate these results` section on the evaluator page.
+- `potential_harm`: The negative impact this inconsistency might have on an individual’s credit. Displayed in the `How to evaluate these results` section on the evaluator page.
+- `alternate_explanation`: Any logical reasons for this inconsistency to exist when the account has been accurately furnished. Displayed in the `How to evaluate these results` section on the evaluator page.
+- `crrg_reference`: References to specific sections of the Credit Reporting Resource Guide (CRRG) that may be useful for interpreting the results of this evaluator. Displayed in the `How to evaluate these results` section on the evaluator page.
 
 ### Importing metadata
 Do this when deploying the project to a new environment to create evaluator metadata records in the database.
