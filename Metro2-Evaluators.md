@@ -3,9 +3,29 @@ The Metro2 evaluator tool runs this set of checks on every record in a Metro2 da
 Then, users can use the Metro2 UI to view and analyze the results.
 
 Contents:
-- [Creating evaluators]()
+- [Creating evaluators](#creating-evaluators)
 - [Handling evaluator metadata](#handling-evaluator-metadata)
 - [How to run the evaluators](#how-to-run-evaluators)
+
+## Creating evaluators
+
+Developers may define evaluators by adding them in code.
+To add an evaluator, three changes must be made (in any order):
+
+**Step 1**: Add the evaluator to the list of Evaluator Metadata in the Metro2 database.
+This allows the Metro2 application to display relevant information about the evaluator in the UI to support users' analysis of the data.
+Do this by adding a row to [`eval_metadata.csv`](https://github.com/cfpb/Metro2/blob/4e65908f1a64738850109d4a3761c053236fc672/django/evaluate_m2/m2_evaluators/eval_metadata.csv) with information about the evaluator.
+See [handling evaluator metadata](#handling-evaluator-metadata) below for more information about evaluator metadata and the CSV format.
+
+**Step 2**: Add the evaluator definition in code.
+An evaluator is a Python method that takes one parameter: a Django [QuerySet](https://docs.djangoproject.com/en/4.2/ref/models/querysets/) of [`AccountActivity`](https://github.com/cfpb/Metro2/blob/4e65908f1a64738850109d4a3761c053236fc672/django/parse_m2/models.py#L76) objects, which is the whole set of records in the Metro2 dataset.
+The method should return a filtered subset of the queryset using filtering methods (e.g. [`filter`](https://docs.djangoproject.com/en/4.2/ref/models/querysets/#filter) and [`exclude`](https://docs.djangoproject.com/en/4.2/ref/models/querysets/#exclude)).
+We also recommend adding a Python test to confirm that your evaluator behaves as desired.
+For an example of evaluator code, see the [definition](https://github.com/cfpb/Metro2/blob/4e65908f1a64738850109d4a3761c053236fc672/django/evaluate_m2/m2_evaluators/portfolio_evals.py) and [test](https://github.com/cfpb/Metro2/blob/4e65908f1a64738850109d4a3761c053236fc672/django/evaluate_m2/m2_evaluators/tests/test_portfolio_evals.py) for `Portfolio-Type-1`.
+
+**Step 3**: Include the evaluator in the Django configuration list of [`METRO2_EVALUATORS`](https://github.com/cfpb/Metro2/blob/4e65908f1a64738850109d4a3761c053236fc672/django/django_application/settings/base.py#L151-L155).
+This list is a Python dictionary where each key is an evaluator ID, whose value is the Python path where the evaluator definition can be found.
+This associates the evaluator ID with its definition and allows the evaluator process to find and run the evaluator.
 
 ## Handling evaluator metadata
 
@@ -38,9 +58,9 @@ How to export the evaluator metadata:
 
 ## How to run evaluators
 
-After a dataset has been parsed and is saved in the Metro 2 database, the evaluators can be used to analyze and find inconsistencies in the data.
+After a dataset has been parsed and is saved in the M2 database, the evaluators can be used to analyze and find inconsistencies in the data.
 To do so, use the `evaluate` management command: `python manage.py evaluate -e [event_id]`.
 This will run all of the evaluators that have been configured in the `METRO2_EVALUATORS` [Django setting](https://github.com/cfpb/Metro2/blob/4e65908f1a64738850109d4a3761c053236fc672/django/django_application/settings/base.py#L151-L155).
 
-When the evaluators are run, the results are saved in the Metro 2 database.
+When the evaluators are run, the results are saved in the M2 database.
 When the process is finished, the results are available to be viewed in the Metro 2 application.
