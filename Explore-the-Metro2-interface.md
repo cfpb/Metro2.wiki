@@ -1,6 +1,5 @@
-## Explore the Metro2 interface
 
-### Events list
+## Events list
 
 This is the landing page for the Metro 2 application and displays a list of all the events that have been assigned to you. 
 
@@ -22,7 +21,7 @@ This is the landing page for the Metro 2 application and displays a list of all 
 </li>
 </ol>
 
-### Evaluator list
+## Evaluator list
 
 This page displays a list of all the evaluators that flagged inconsistencies in the event's data.
 
@@ -60,7 +59,7 @@ This page displays a list of all the evaluators that flagged inconsistencies in 
 
 </ol>
 
-### Single evaluator list
+## Single evaluator list
 
 This view provides details about the logic check performed by the evaluator and the inaccuracies it found in the data.
 
@@ -103,7 +102,7 @@ This view provides details about the logic check performed by the evaluator and 
 </ol>
 
 
-### Single account view
+## Single account view
 
 This page shows all data associated with an individual account from the event's data.
 
