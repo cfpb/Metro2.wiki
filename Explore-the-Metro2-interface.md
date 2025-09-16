@@ -21,7 +21,7 @@ This is the landing page for the Metro 2 application and displays a list of all 
 </li>
 </ol>
 
-## Evaluator list
+## Event overview page
 
 This page displays a list of all the evaluators that flagged inconsistencies in the event's data.
 
@@ -59,7 +59,7 @@ This page displays a list of all the evaluators that flagged inconsistencies in 
 
 </ol>
 
-## Single evaluator list
+## Evaluator page
 
 This view provides details about the logic check performed by the evaluator and the inaccuracies it found in the data.
 
@@ -102,7 +102,7 @@ This view provides details about the logic check performed by the evaluator and 
 </ol>
 
 
-## Single account view
+## Account page
 
 This page shows all data associated with an individual account from the event's data.
 
