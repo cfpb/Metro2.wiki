@@ -3,7 +3,7 @@
 
 This is the landing page for the Metro 2 application and displays a list of all the events that have been assigned to you. 
 
-| <img width="700"  alt="event_list" src="https://github.com/user-attachments/assets/b348c4ec-ec89-47c6-8a69-250d12f8dbc5" /> |
+| <img width="850"  alt="event_list" src="https://github.com/user-attachments/assets/b348c4ec-ec89-47c6-8a69-250d12f8dbc5" /> |
 | -- |
 
 <ol>
@@ -25,7 +25,7 @@ This is the landing page for the Metro 2 application and displays a list of all 
 
 This page displays a list of all the evaluators that flagged inconsistencies in the event's data.
 
-| <img width="700"  alt="event_list" src="https://github.com/user-attachments/assets/57149d40-4568-4652-af3a-398d757ea2d8" /> |
+| <img width="850"  alt="event_list" src="https://github.com/user-attachments/assets/57149d40-4568-4652-af3a-398d757ea2d8" /> |
 | -- |
 
 <ol>
@@ -63,7 +63,7 @@ This page displays a list of all the evaluators that flagged inconsistencies in 
 
 This view provides details about the logic check performed by the evaluator and the inaccuracies it found in the data.
 
-| <img width="700"  alt="event_list" src="https://github.com/user-attachments/assets/7d69d4e1-8633-4aba-92fa-cea419b2e76a" /> |
+| <img width="850"  alt="event_list" src="https://github.com/user-attachments/assets/7d69d4e1-8633-4aba-92fa-cea419b2e76a" /> |
 | -- |
 
 <ol>
@@ -107,7 +107,7 @@ This view provides details about the logic check performed by the evaluator and 
 This page shows all data associated with an individual account from the event's data.
 
 
-| <img width="700"  alt="event_list" src="https://github.com/user-attachments/assets/7c3dc797-94b3-4b98-841f-b03ff952c989" /> |
+| <img width="850"  alt="event_list" src="https://github.com/user-attachments/assets/7c3dc797-94b3-4b98-841f-b03ff952c989" /> |
 | -- |
 <ol>
 <li>
