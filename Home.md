@@ -9,6 +9,7 @@ Use the sidebar or the links below to navigate the pages of this wiki.
 - [[Metro2 tool interface]] - A tour of the front end of the Metro2 tool
 - [[Parsing Metro2 data]] - How the application ingests Metro2-formatted data files, extracts the relevant information, and saves it in a database.
 - [[Sample data]] - Information about the randomly-generated sample data that is included in this repo.
+- [[Potential future features]] - Details additional future enhancements that could be explored after this initial release.
 
 ## Data process flow
 
