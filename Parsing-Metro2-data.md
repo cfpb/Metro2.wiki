@@ -1,8 +1,10 @@
 Parsing is the process by which the Metro 2 Evaluator Tool ingests Metro 2-formatted files and saves the data in the database. This page contains instructions for managing that process.
 
 Contents:
-- [How to parse a dataset](#how-to-parse-a-dataset)
-- [Normalizing mal-formatted data](#normalizing-mal-formatted-data)
+- [How to parse a dataset](#how-to-parse-a-dataset) - simple version
+- Special cases
+    - [Normalizing mal-formatted data](#normalizing-mal-formatted-data)
+    - [Using Collections](#using-collections) to prevent duplicate account numbers
 - [Appendix: How the parser works](#appendix-how-the-parser-works)
 
 ## How to parse a dataset
@@ -94,6 +96,19 @@ You can delete the set of test-parsed records that were created during the norma
 
 ### Step 7: Parse
 Follow the steps in the [How to parse](#how-to-parse-a-dataset) above, starting with step 2. The `directory` value of the Metro2Event will be the clean directory of parseable files. In the example above, it would be `raw-data/my-dataset-normalized`.
+
+## Using Collections
+Sometimes a data provider pulls their records from multiple different sources between which uniqueness of consumer account numbers is not guaranteed. Since the Metro2 tool uses consumer account number to assess account changes over time, it is important to prevent data collisions where one account number refers to different consumers' accounts. In this case, we use 'collections' as a simple way to protect data integrity. 
+
+For these instructions, we'll use the word 'collection' to refer to a set of files from a single source, where we can assume consumer account numbers are unique.
+
+1. Arrange all files from a single collection into a directory (in your filesystem or in S3, depending on how you're running the parser. See above). Let's say the directory is `my-event-raw-files/source1/`.
+1. Choose a short name for the collection. Let's use 'SOURCE1' for example.
+1. In the Django administrator view, navigate to Metro2 Events, go to the edit view for your event, and set the Directory value to `my-event-raw-files/source1/`.
+1. Use the parse management command to parse the files, adding the `--collection` argument: `python manage.py parse -e [event_id] -c SOURCE1`.
+1. Repeat for each collection, choosing a unique, descriptive name for each.
+
+For each record parsed with the `collection` argument, the collection name is prepended onto the consumer account number. So, account number `000012345` would be saved as `SOURCE1000012345` in the Metro2 tool database.
 
 
 ## Appendix: How the parser works
