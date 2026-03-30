@@ -100,6 +100,47 @@ in the query string as `?amt_past_due_max=500&amt_past_due_min=400&view=all`.
 - `current_bal` as `current_bal_max`/`current_bal_min`
 - `smpa` as `smpa_max`/`smpa_min`
 
+If a `sort` parameter is given the results will be sorted by the given field(s) either ascending (using the field name without decoration) or descending (prefixing the field name with `-`). Fields the results can be sorted on are:
+
+- `activity_date`
+- `cons_acct_num`
+- `port_type`
+- `acct_type`
+- `date_open`
+- `credit_limit`
+- `hcola`
+- `id_num`
+- `terms_dur`
+- `terms_freq`
+- `smpa`
+- `actual_pmt_amt`
+- `acct_stat`
+- `pmt_rating`
+- `php`
+- `php1`
+- `spc_com_cd`
+- `compl_cond_cd`
+- `current_bal`
+- `amt_past_due`
+- `orig_chg_off_amt`
+- `doai`
+- `dofd`
+- `date_closed`
+- `dolp`
+- `int_type_ind`
+- `account_holder__cons_info_ind`
+- `account_holder__ecoa`
+- `account_holder__cons_info_ind_assoc`
+- `account_holder__ecoa_assoc`
+- `k2__purch_sold_ind`
+- `k2__purch_sold_name`
+- `k4__balloon_pmt_amt`
+- `l1__change_ind`
+- `l1__new_id_num`
+- `l1__new_acc_num`
+
+Multiple fields can be sorted by comma-separating them.  For example, `?view=all&sort=-activity_date,current_bal` will sort by activity date descending (newest first) and by current balance ascending (lowest first).
+
 The keys in each EvaluatorResult object are the list of fields returned by the `result_summary_fields`
 method on the EvaluatorMetadata object. (i.e. the list of fields specified in the `fields_used` column
 of the SSoTS, plus a few defaults)
