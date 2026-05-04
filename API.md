@@ -18,6 +18,7 @@ Quick links:
 - [`/api/events/{event_id}/accounts/{account_number}/account_holder/`](#account-pii-view)
 - [`/api/events/{event_id}/`](#events-view)
 - [`/api/users/{user_id}/`](#users-view)
+- [`/api/version/`](#version-view)
 
 ### Exporting evaluator metadata CSV
 
@@ -344,5 +345,22 @@ GET - returns a JSON that includes a list of all events that the user has permis
         },
         # ... etc.
     ]
+}
+```
+
+- [`/api/version/`](#version-view)
+
+### Version view
+
+`/api/version/`
+
+GET - returns the application version.
+
+The version is set by passing the `VERSION` argument to the container image build. The compose file in this repository will set this to the current git SHA by default.
+
+**Example response:**
+```JSON
+{
+    "version": "d4121f0950b392382949cbde230511ccbb03256d"
 }
 ```
