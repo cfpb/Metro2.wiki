@@ -276,47 +276,39 @@ GET - returns a JSON information about an event, including its name and all eval
 **Example response:**
 ```JSON
 {
-    "id": 1,
-    "name": "Hyundai2025",
-    "portfolio": "credit cards",
-    "eid_or_matter_num": "123-456789",
-    "other_descriptor": "",
-    "directory": "Enforcement/Huyndai2025",
-    "date_range_start": "2023-11-30",
-    "date_range_end": "2023-12-31",
-    "evaluators": [
-        {
-            "hits": 4209,
-            "accounts_affected": 1194,
-            "inconsistency_start": "2024-02-29",
-            "inconsistency_end": "2024-08-29",
-            "id":"DOAI-DOFD-1",
-            "category": "DOFD",
-            "description": "Account reports date of first delinquency longer than 7 years.",
-            "long_description": "",
-            "fields_used": [
-                "date of first delinquency",
-                "date of account information"
-            ],
-            "fields_display": [
-                "amount past due",
-                "compliance condition code",
-                "current balance",
-                "date closed",
-                "original charge-off amount",
-                "scheduled monthly payment amount",
-                "special comment code",
-                "terms frequency"
-            ],
-            "crrg_reference": "",
-            "potential_harm": "",
-            "rationale": "",
-            "alternate_explanation": "",
-        },
-        # ... etc.
-    ]
+  "id": 1,
+  "name": "Sample-Dataset-007",
+  "portfolio": "",
+  "eid_or_matter_num": "",
+  "other_descriptor": "",
+  "directory": "/src/metro2/django/sample_data",
+  "date_range_start": null,
+  "date_range_end": null,
+  "evaluators": [
+    {
+      "hits": 12395,
+      "accounts_affected": 7657,
+      "inconsistency_start": "2017-01-01",
+      "inconsistency_end": "2017-05-01",
+      "id": "Portfolio-Type-1",
+      "category": "Inconsistencies in account characteristics",
+      "description": "Account type does not match the portfolio type, Line of Credit",
+      "long_description": "Account type does not match the portfolio type, Line of Credit.\n\nPortfolio type: C (Credit)\nAccount type≠ 15 (Line of credit), 43 (Debit card), 47 (Credit Line Secured), 89 (Home equity line of credit), 7A (Commercial Line of Credit ), 9B (Business Line Personally Guaranteed)",
+      "fields_used": [
+        "port_type",
+        "acct_type"
+      ],
+      "fields_display": [],
+      "crrg_reference": "",
+      "potential_harm": "",
+      "rationale": "",
+      "alternate_explanation": "",
+      "interpret_fields_last_modified": null,
+      "additional_notes": "",
+      "additional_notes_last_modified": null
+    }
+  ]
 }
-
 ```
 
 ### Users view
