@@ -14,6 +14,7 @@ Quick links:
 - [`/api/all-evaluator-metadata/`](#exporting-evaluator-metadata-csv)
 - [`/api/events/{event_id}/evaluator/{evaluator_id}/csv/`](#exporting-evaluator-results-csv)
 - [`/api/events/{event_id}/evaluator/{evaluator_id}/`](#evaluator-results-view)
+- [`/api/events/{event_id}/accounts/?cons_acct_num={account numbers}`](#account-list-view)
 - [`/api/events/{event_id}/accounts/{account_number}/`](#account-summary-view)
 - [`/api/events/{event_id}/accounts/{account_number}/account_holder/`](#account-pii-view)
 - [`/api/events/{event_id}/`](#events-view)
@@ -169,6 +170,33 @@ of the SSoTS, plus a few defaults)
         }, { ... }
     ]
 }
+```
+
+### Account list view
+
+`/api/events/{event_id}/accounts/?cons_acct_num={comma separated list of account numbers}`
+
+GET - takes a comma-separated list of account numbers and returns a JSON array of those accounts with their portfolio type, account type, and the total number of evaluator hits and total number of records of data, for a given event.
+
+For example, a query of `/api/events/1/accounts/?cons_acct_num=1234567890,2345678901` should return JSON like:
+
+```json
+[
+    {
+        "cons_acct_num": "1234567890",
+        "port_type": "I",
+        "acct_type": "00"
+        "total_hits": 1,
+        "total_records": 5,
+    },
+    {
+        "cons_acct_num": "2345678901",
+        "port_type": "I",
+        "acct_type": "00"
+        "total_hits": 1,
+        "total_records": 5,
+    },
+]
 ```
 
 ### Account summary view
