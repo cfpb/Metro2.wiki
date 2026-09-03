@@ -73,10 +73,8 @@ The special value `blank` represents an empty string to filter.
 For example, the value of `acct_type` to filter for might be given in the query string as
 `?acct_stat=11&view=all` or as `?acct_stat=11,13,61,62&view=all`.
 
-- `acct_type`
 - `acct_stat`
 - `compl_cond_cd`
-- `php`
 - `php1`
 - `pmt_rating`
 - `spc_com_cd`
