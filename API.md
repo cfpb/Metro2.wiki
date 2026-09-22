@@ -37,20 +37,11 @@ For each EvaluatorMetadata object in the system, the CSV contains the following 
 
 GET - returns a CSV of evaluator results for a single evaluator (whose ID matches `evaluator_id`) for a single event (with the ID `event_id`).
 
-Users can import this CSV into Excel in order to sort, filter, and analyze the results. The CSV contains one row for each `EvaluatorResult` for the given event + evaluator combo. It has a column for each field in the "fields used" column of the Evaluator Source of Truth spreadsheet.
+Users can import this CSV into Excel in order to sort, filter, and analyze the results. The CSV contains one row for each `EvaluatorResult` for the given event + evaluator combo. The CSV includes all available data about the account, but excludes personal information about the account holder.
 
 **Example response:**
-File name: `hyundai2024_Status-DOFD.csv`
+File name: `MyEvent2024_Portfolio-Type-1.csv`
 
-File contents:
-```csv
-event_name,id,activity_date,cons_acct_num,dofd,smpa,acct_stat,pmt_rating,spc_com_cd,terms_freq,current_bal,date_closed,amt_past_due,compl_cond_cd,orig_chg_off_amt
-hyundai2024,1027,2019-01-31,20121204914009,,0,13,1,,M,0,2019-01-31,0,,0
-hyundai2024,1100,2019-01-31,20121204941549,,0,13,1,,M,0,2019-01-29,0,,0
-hyundai2024,1303,2019-01-31,20120603193654,,0,13,1,,M,0,2018-11-27,0,,0
-hyundai2024,1320,2019-01-31,20121004399540,,0,13,1,,M,0,2018-11-15,0,,0
-hyundai2024,1331,2019-01-31,20121205047544,,0,13,1,,M,0,2019-01-26,0,,0
-```
 
 ### Evaluator results view
 
@@ -140,10 +131,6 @@ If a `sort` parameter is given the results will be sorted by the given field(s) 
 - `l1__new_acc_num`
 
 Multiple fields can be sorted by comma-separating them.  For example, `?view=all&sort=-activity_date,current_bal` will sort by activity date descending (newest first) and by current balance ascending (lowest first).
-
-The keys in each EvaluatorResult object are the list of fields returned by the `result_summary_fields`
-method on the EvaluatorMetadata object. (i.e. the list of fields specified in the `fields_used` column
-of the SSoTS, plus a few defaults)
 
 **Example response:**
 ```JSON
