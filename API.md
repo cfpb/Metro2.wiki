@@ -25,11 +25,14 @@ Quick links:
 
 `/api/all-evaluator-metadata/`
 
-GET - returns a CSV of evaluator metatdata from the database.
+GET - returns a CSV of all evaluator metadata.
 
-Users can export this CSV into Excel in order to sort, filter, and analyze the metadata. The CSV file name will be appended with the current date.
+Use this endpoint to export the full set of evaluators, in order to preserve a snapshot or copy the metadata to another Metro2 instance.
 
-For each EvaluatorMetadata object in the system, the CSV contains the following fields: ID, category, description, long description, fields used, fields diplay, CRRG reference, potential harm, rationale, and alternate explanation.
+For each EvaluatorMetadata object in the system, the CSV contains the following fields: ID, category, description, long description, fields used, fields display, CRRG reference, potential harm, rationale, alternate explanation, additional notes, and last modified dates. Fields that are saved as rich text in the admin view are exported as raw HTML.
+
+**Example response:**
+File name: `evaluator-metadata-2026-09-22.csv`
 
 ### Exporting evaluator results CSV
 
