@@ -14,6 +14,7 @@ Quick links:
 - [`/api/all-evaluator-metadata/`](#exporting-evaluator-metadata-csv)
 - [`/api/events/{event_id}/evaluator/{evaluator_id}/csv/`](#exporting-evaluator-results-csv)
 - [`/api/events/{event_id}/evaluator/{evaluator_id}/`](#evaluator-results-view)
+- [`/api/events/{event_id}/evaluator/{evaluator_id}/facets/`](#evaluator-results-facet-view)
 - [`/api/events/{event_id}/accounts/?cons_acct_num={account numbers}`](#account-list-view)
 - [`/api/events/{event_id}/accounts/{account_number}/`](#account-summary-view)
 - [`/api/events/{event_id}/accounts/{account_number}/account_holder/`](#account-pii-view)
@@ -218,6 +219,60 @@ Multiple fields can be sorted by comma-separating them.  For example, `?view=all
     ]
 }
 ```
+
+### Evaluator results facet view
+
+`/api/events/{event_id}/evaluator/{evaluator_id}/facets/`
+
+Returns a JSON with a `facets` field containing the count of results for each value for every AnyCharFilter. This excludes the range filters, boolean filters, and `cons_info_ind_assoc` which is a JSON field filter. The endpoint takes the same filter parameters as the [evaluator results view](#evaluator-results-view), so the facet counts can be updated based on those filter parameters.
+
+**Example response:**
+```JSON
+{
+    "count": 3765,
+    "facets": {
+        "acct_stat": {
+            "13": 3445,
+            "64": 320
+        },
+        "compl_cond_cd": {
+            "blank": 3765
+        },
+        "php1": {
+            "0": 3415,
+            "1": 15,
+            "3": 5,
+            "B": 5,
+            "D": 10,
+            "K": 10,
+            "L": 305
+        },
+        "pmt_rating": {
+            "blank": 320,
+            "0": 3420,
+            "1": 20,
+            "3": 5
+        },
+        "spc_com_cd": {
+            "blank": 3725,
+            "AU": 40
+        },
+        "terms_freq": {
+            "M": 3765
+        },
+        "cons_info_ind": {
+            "blank": 3750,
+            "D": 5,
+            "R": 10
+        },
+        "l1__change_ind": {
+            "blank": 3765
+        }
+    }
+}
+```
+
+
 
 ### Account list view
 
