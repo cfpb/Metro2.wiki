@@ -415,6 +415,7 @@ GET - returns a JSON information about an event, including its name and all eval
   "date_range_start": "2021-07-30",
   "date_range_end": "2022-11-30",
   "total_tradelines": 15860,
+  "total_accounts": 5104,
   "evaluators": [
     {
       "hits": 12395,
