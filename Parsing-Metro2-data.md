@@ -108,7 +108,7 @@ For these instructions, we'll use the word 'collection' to refer to a set of fil
 1. Use the parse management command to parse the files, adding the `--collection` argument: `python manage.py parse -e [event_id] -c SOURCE1`.
 1. Repeat for each collection, choosing a unique, descriptive name for each.
 
-For each record parsed with the `collection` argument, the collection name is prepended onto the consumer account number. So, account number `000012345` would be saved as `SOURCE1000012345` in the Metro2 tool database.
+For each record parsed with the `collection` argument, the collection name is prepended onto the consumer account number, connected by a dot. So, account number `000012345` would be saved as `SOURCE1.000012345` in the Metro2 tool database.
 
 
 ## Appendix: How the parser works
