@@ -19,7 +19,6 @@ To parse from an S3 bucket:
 2. Create a folder in your S3 bucket for this dataset's files.
 3. Place all of the dataset files into the folder. Ideally this would contain all of the files for the dataset an no extras.
     - All files should have a `.txt` file extension, or be `.zip` files that contain `.txt` files.
-    - Note: the file format normalization process (below) currently only works if the folder names don't contain any spaces.
 
 Optional step: If you want to check what files the parser will find and attempt to parse, you can use the `s3_connection_test` management command. To do so, use `python manage.py s3_connection_test -d <your-directory>`. If your S3 connection is configured correctly, the command will output a list of files and the total number of files.
 
@@ -36,7 +35,7 @@ In the M2 admin interface, use the "Add Metro2 Event" function. In the New M2 Ev
 
 The value in the `directory` field must match the directory where the files are saved. When parsing from S3, this will be the full path of the directory. For example, if the full S3 url is `S3://my-m2-bucket/raw-data/my-dataset/`, you would use `/raw-data/my-dataset/`. When parsing from a local directory, specify the path relative to the `/django` directory of this repo.
 
- Once you press "Save", the Event record will be saved with an event ID. Take note of the event ID (in the URL), since it's used in the next step.
+Once you press "Save", the Event record will be saved with an event ID. Take note of the event ID since it's used in the next step.
 
 ### Step 3: Parse the files
 Use the `parse` management command to begin parsing files: `python manage.py parse -e [id]`, where `id` is the ID of the Metro2 event record you created in the previous step.
@@ -55,50 +54,21 @@ The parser is designed to be hands-off, but sometimes it doesn't work out that w
 
 ## Normalizing mal-formatted data
 
-Sometimes entities provide data that doesn't conform to the Metro2 standard. Sometimes, for a variety of reasons, we may decide it's not worth waiting for the entity to produce better data. Instead, we make do with the data we have. In these cases, we use a process to "normalize" the data files, i.e. produce a corrected file that can be parsed by our parser.
+Sometimes entities provide data that doesn't conform to the Metro2 standard.
+Sometimes, for a variety of reasons, we may decide it's not worth waiting for the entity to produce better data.
+Instead, we make do with the data we have.
 
-To make the explanation easier to understand, we'll use a specific dataset flaw as an example in the steps below.
+We have used two strategies for dealing with incorrectly formatted data. At a high level, they are:
+- Create a function that creates a corrected version of the file and and saves it to a separate S3 directory, then parse the file from there. This uses the [`normalize_format`](https://github.com/cfpb/Metro2/blob/main/django/parse_m2/management/commands/normalize_format.py) management command.
+- Temporarily modify the Metro2 parser (particularly [`fields.py`](https://github.com/cfpb/Metro2/blob/main/django/parse_m2/fields.py)) to parse the data points from their actual positions in the files.
 
-### Step 1: understand the format issue
-The Metro 2 parser tries to return meaningful errors when formatting issues are encountered. You can try parsing a file, and if all of the records are being counted as Unparseable Data, you can assume that file file is malformed. The error messages may help understand what the formatting error is.
+These strategies are used in an ad-hoc way, as needed.
 
-In our example, with some analysis, we found that some of the files omitted the RDW/BDW, which is a 4-character data field in position 1 of the base segment.
-
-### Step 2: create a method to correct the format issue
-For our exmaple, we created a method that iterates through each line of a file (and each file in a S3 bucket directory), creates a "normalized" (corrected) version of the files, and saves them back to the S3 bucket in a new folder. For that case, the normalization method we used was specific to the missing RDW field issue.
-
-The code from the example above is designed to be modified to correct any format issue (assuming it's consistent on every line of a file). To do that, update [`normalize_format.py`](/django/parse_m2/normalize_format.py). Test your code using sample data that has the format issue you're correcting.
-
-### Step 3: determine which files have the format issue
-Our example dataset combined data from two different sources; some of them had the format issue and others didn't, but we didn't know which. The files were collected into folders, and we assumed that each folder would be consistent in format (luckily, that assumption was correct). With that assumption, we used the parser to parse a few files from each folder and checked whether they parsed successfully. 
-
-More detailed instructions for that:
-1. Take note of the file structure of files for this event, either locally or in S3
-2. To test-parse a subset of an event's files, visit the event record in the Metro2 Django Admin site, and update the `directory` value to the specific S3 directory you want to test
-2. Use the `parse` management command to begin the parsing process on that specific directory
-3. Visit the Django admin page to see whether the tradelines are parsing successfully or being marked as unparseable. If a file has 0 parsed and lots of unparseable lines, assume the whole folder has the parsing issue. For files with lots of parsed and very few unparseable lines, assume they don't have the parsing issue
-4. Repeat with each folder of files in the event's S3 bucket directory; create a list of which folders need to have files normalized and which don't.
-
-### Step 4: normalize file formats
-1. Pick a folder that needs to be normalized based on Step 3 and take note of its directory path. Let's say it's something like `raw-data/my-dataset/09-2025`. You'll use this as the input path for the file correction script.
-2. Decide what path you want to save the normalized files at. In this example, you could decide to use `raw-data/my-dataset-normalized/09-2025`. You'll use this as the output path. It should not end with a slash.
-3. Use the `normalize_format` management command on the files. In the given example, the command would be `python manage.py normalize_format -i raw-data/my-dataset/09-2025 -o raw-data/my-dataset-normalized/09-2025`.
-4. The job will iterate through all of the files in the input directory and make a format-normalized copy in the output directory. You can check on the progress by browsing to the S3 bucket in the AWS console and seeing the files uploaded to the output folder.
-6. Repeat for any other folders of files that need to be normalized.
-
-Note: this currently only works if the input and output paths don't contain spaces.
-
-### Step 5: Create a clean directory of files ready to parse
-In the previous step, we created a directory that contains normalized data files, but is missing ones that didn't need correction. In order to make use of the parser's hands-off operation, we make a copy of the files that didn't need normalization and add them to the directory of corrected data. We keep the original files intact in case we need to audit or troubleshoot the normalizing process.
-
-### Step 6: Clean up test-parsed files
-You can delete the set of test-parsed records that were created during the normalizing process. The management command `delete_event_data -e [event_id]` deletes all Metro2 records that are associated with this event, including every file and segment record produced by the parser (and all eval results, if any).
-
-### Step 7: Parse
-Follow the steps in the [How to parse](#how-to-parse-a-dataset) above, starting with step 2. The `directory` value of the Metro2Event will be the clean directory of parseable files. In the example above, it would be `raw-data/my-dataset-normalized`.
 
 ## Using Collections
-Sometimes a data provider pulls their records from multiple different sources between which uniqueness of consumer account numbers is not guaranteed. Since the Metro2 tool uses consumer account number to assess account changes over time, it is important to prevent data collisions where one account number refers to different consumers' accounts. In this case, we use 'collections' as a simple way to protect data integrity. 
+Sometimes a data provider pulls their records from multiple different sources between which uniqueness of consumer account numbers is not guaranteed.
+Since the Metro2 tool uses consumer account number to assess account changes over time, it is important to prevent data collisions where one account number refers to different consumers' accounts.
+In this case, we use 'collections' as a simple way to protect data integrity.
 
 For these instructions, we'll use the word 'collection' to refer to a set of files from a single source, where we can assume consumer account numbers are unique.
 
