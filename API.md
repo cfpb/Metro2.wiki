@@ -37,31 +37,16 @@ File name: `evaluator-metadata-2026-09-22.csv`
 
 ### Exporting evaluator results CSV
 
-`/api/events/{event_id}/evaluator/{evaluator_id}/csv/`
+`/api/events/{event_id}/evaluator/{evaluator_id}/csv/?&{field filters}`
 
-GET - returns a CSV of evaluator results for a single evaluator (whose ID matches `evaluator_id`) for a single event (with the ID `event_id`).
+GET - returns a CSV of evaluator results for a single evaluator (whose ID matches `evaluator_id`) for a single event (with the ID `event_id`). If field filters are present, returns the set of results matching the filter. If no field filters are present, returns all results.
 
 Users can import this CSV into Excel in order to sort, filter, and analyze the results. The CSV contains one row for each `EvaluatorResult` for the given event + evaluator combo. The CSV includes all available data about the account, but excludes personal information about the account holder.
 
 **Example response:**
-File name: `MyEvent2024_Portfolio-Type-1.csv`
+File name: `MyEvent2024_Portfolio-Type-1.csv` or `MyEvent2024_Portfolio-Type-1_filtered.csv`
 
-
-### Evaluator results view
-
-`/api/events/{event_id}/evaluator/{evaluator_id}/?view={sample, all}&page={x}&page_size={y}&{additional field filters}`
-
-GET - returns a JSON with a `hits` field composed of a list that contains one object per
-EvaluatorResult for a single event (with the id `event_id`) and evaluator (whose ID matches
-`evaluator_id`) combo, and a `count` field that lists the count of results when paginating.
-
-It takes a parameter, `view` parameter which can be either `sample` or `all`.
-If `sample` is given then a sampling of the results that is one page long is returned.
-If `all` is given, then the first page of results is returned unless `page` is given
-with a page number. If `page_size` is given it will set the number of results per page,
-otherwise the number of results per page will be the default sample size.
-
-The following additional field filters can be added to the end of the query string, with
+The following field filters can be added to the end of the query string, with
 either a single value to match exactly or a comma-separated list of values to match exactly.
 The special value `blank` represents an empty string to filter.
 
@@ -134,7 +119,23 @@ If a `sort` parameter is given the results will be sorted by the given field(s) 
 - `l1__new_id_num`
 - `l1__new_acc_num`
 
-Multiple fields can be sorted by comma-separating them.  For example, `?view=all&sort=-activity_date,current_bal` will sort by activity date descending (newest first) and by current balance ascending (lowest first).
+Multiple fields can be sorted by comma-separating them.  For example, `?sort=-activity_date,current_bal` sort by activity date descending (newest first) and by current balance ascending (lowest first).
+
+### Evaluator results view
+
+`/api/events/{event_id}/evaluator/{evaluator_id}/?view={sample, all}&page={x}&page_size={y}&{additional field filters}`
+
+GET - returns a JSON with a `hits` field composed of a list that contains one object per
+EvaluatorResult for a single event (with the id `event_id`) and evaluator (whose ID matches
+`evaluator_id`) combo, and a `count` field that lists the count of results when paginating.
+
+It takes a parameter, `view` parameter which can be either `sample` or `all`.
+If `sample` is given then a sampling of the results that is one page long is returned.
+If `all` is given, then the first page of results is returned unless `page` is given
+with a page number. If `page_size` is given it will set the number of results per page,
+otherwise the number of results per page will be the default sample size.
+
+The result set can also be filtered and sorted using the same field filters as the CSV endpoint above.
 
 **Example response:**
 ```JSON
