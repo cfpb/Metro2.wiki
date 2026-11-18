@@ -46,6 +46,10 @@ Users can import this CSV into Excel in order to sort, filter, and analyze the r
 **Example response:**
 File name: `MyEvent2024_Portfolio-Type-1.csv` or `MyEvent2024_Portfolio-Type-1_filtered.csv`
 
+The `page_size` parameter can be used to limit the size of the download. 
+Up to `page_size` results will be included in the CSV. 
+If `page_size` is not included in the request, all results matching the parameters will be included.
+
 The following field filters can be added to the end of the query string, with
 either a single value to match exactly or a comma-separated list of values to match exactly.
 The special value `blank` represents an empty string to filter.
